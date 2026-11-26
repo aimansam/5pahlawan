@@ -1,0 +1,4 @@
+.killchain-output/
+.kc-jebat.toml
+.kc-tuah.toml
+*.db
