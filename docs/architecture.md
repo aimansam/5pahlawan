@@ -74,7 +74,7 @@ Target side (badang.exe):
 | Payload | 6 types: nop, exec, messagebox, reverse_tcp, bind_tcp, stager |
 | Encryption | XOR (single/multi-byte) or RC4 with decryption stub |
 | Packaging | 4 output formats: Exe, Dll, Ps1, CSharp |
-| Loader | Anti-sandbox (5), anti-debug (4), anti-VM (3) checks |
+| Loader | Anti-sandbox (5), anti-debug (5), anti-VM (3) checks |
 | Evasion | ETW patch, AMSI bypass, indirect syscalls, sleep obfuscation, stack spoofing |
 | Injection | 8 techniques: CRT, APC, hijack, early bird, section map, callback, stomp, hollowing |
 | Persistence | 6 methods: registry, schtask, WMI, DLL hijack, COM, service |

@@ -161,6 +161,11 @@ elif [ "$HAS_BADANG" -eq 0 ]; then
     skip "Badang EXE not available — chain test skipped"
 else
     JEBAT_RUNNING=0
+    # C2/comm channel constants — defined up front so the Tuah config
+    # (written below) can reference them whether or not Jebat is already
+    # running on :9090.
+    JEBAT_SMB_PORT=4445
+    RC4_KEY="aabbccddee112233"
     if ss -tln 2>/dev/null | grep -q ":9090 "; then
         JEBAT_RUNNING=1
         pass "Jebat already running on :9090"
@@ -168,10 +173,9 @@ else
         echo "[*] Starting Jebat..."
         JEBAT_CONF="$SCRIPT_DIR/../.kc-jebat.toml"
 
-        if [ -f "$BASE_DIR/jebat/config/jebat.toml" ]; then
-            cp "$BASE_DIR/jebat/config/jebat.toml" "$JEBAT_CONF"
-        else
-            cat > "$JEBAT_CONF" <<TOML
+        # Always generate the config so the SMB listener (required for the
+        # Wine-based checkin test) is guaranteed to be present.
+        cat > "$JEBAT_CONF" <<TOML
 [server]
 api_bind = "0.0.0.0:9090"
 db_path = "/tmp/kc-jebat.db"
@@ -186,9 +190,14 @@ beacon_path = "/beacon"
 result_path = "/result"
 tls_cert = "$BASE_DIR/jebat/config/cert.pem"
 tls_key = "$BASE_DIR/jebat/config/key.pem"
-rc4_key = "aabbccddee112233"
+rc4_key = "$RC4_KEY"
+
+[[listeners]]
+protocol = "smb"
+bind = "0.0.0.0"
+port = $JEBAT_SMB_PORT
+rc4_key = "$RC4_KEY"
 TOML
-        fi
 
         "$JEBAT_BIN" serve --config "$JEBAT_CONF" &
         JEBAT_PID=$!
@@ -222,6 +231,9 @@ rules_dir = "$BASE_DIR/tuah/rules"
 server = "http://127.0.0.1:9090"
 username = "admin"
 password = "admin"
+rc4_key = "$RC4_KEY"
+comms_port = $JEBAT_SMB_PORT
+comms_channel = "smb"
 
 [test]
 checkin_timeout_secs = 60

@@ -24,7 +24,7 @@ Red team toolkit comparison — where each one leads, where it lags, and what th
 | Syscall evasion | Direct + indirect (Hell's Gate / Halo's Gate) | None — standard Go runtime | **5P** |
 | ETW / AMSI bypass | Built-in (NtTraceEvent, AmsiScanBuffer patch) | None built-in (via BOF extensions) | **5P** |
 | Anti-sandbox | 5 checks (timing, procs, disk, user, RAM) | None built-in | **5P** |
-| Anti-debug | 4 checks (PEB, debug port/flags, timing) | None built-in | **5P** |
+| Anti-debug | 5 checks (direct PEB read, debug port/flags, ThreadHideFromDebugger, timing) | None built-in | **5P** |
 | Anti-VM | 3 checks (CPUID, registry, MAC prefix) | None built-in | **5P** |
 | Sleep obfuscation | Built-in (encrypt memory during sleep) | None | **5P** |
 | Stack spoofing | Built-in (fake call frames) | None | **5P** |

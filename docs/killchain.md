@@ -204,14 +204,17 @@ Before doing anything offensive, the loader checks the environment. If it detect
 | Username | Check current username | Contains "sandbox", "malware", "virus", "test", "sample" |
 | Memory | Query physical RAM | < 2GB = sandbox |
 
-### Anti-debug (4 checks)
+### Anti-debug (5 checks)
 
 | Check | Technique | Trigger |
 |-------|-----------|---------|
-| PEB flag | `IsDebuggerPresent()` | Non-zero = debugger attached |
+| PEB flags | Direct PEB read via `gs:[0x60]` (`BeingDebugged` + `NtGlobalFlag` heap-debug bits) | Debugger attached or heap-debug flags set |
 | Debug port | `NtQueryInformationProcess(ProcessDebugPort)` | Non-zero = debugger |
 | Debug flags | `NtQueryInformationProcess(ProcessDebugFlags)` | Zero = debugger |
+| Hide from debugger | `NtSetInformationThread(ThreadHideFromDebugger)` (release builds only) | Thread stops reporting to any debugger |
 | Timing | Sleep 500ms, measure elapsed | > 1500ms = single-stepping |
+
+> The PEB flag check reads the PEB directly rather than calling `IsDebuggerPresent()` — the latter is a trivially hooked/patched export, the former is unhookable. `ThreadHideFromDebugger` runs unconditionally in release builds (a real anti-attach posture) and is skipped in debug builds so the loader's own thread stays inspectable during development.
 
 ### Anti-VM (3 checks)
 
