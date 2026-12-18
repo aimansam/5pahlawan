@@ -44,6 +44,7 @@ maldev/
 | `scripts/build-all.sh` | Build every warrior (cross-compile Badang, build Jebat/Tuah/Kasturi, build Tuah sandbox image) |
 | `scripts/status.sh` | Check repos/binaries/Docker/services/toolchain |
 | `scripts/killchain.sh` | Full kill-chain test (prereq → generate → inspect → scan → chain test) |
+| `scripts/deliver-staged.sh` | Staged multi-stage delivery (build implant → encrypt → bake stager → host → Jebat → emit wrapper; `--kasturi` uploads to Kasturi) |
 
 The scripts assume all warrior repos are **siblings** under a shared parent (`$SCRIPT_DIR/../..`). They clone from `github.com/aimansam/<name>.git`.
 
