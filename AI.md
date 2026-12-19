@@ -20,6 +20,8 @@ maldev/
 └── lekir/         recon/OSINT             (planned — not yet created)
 ```
 
+**Naming (warrior + jawatan):** Badang Pahlawan (implant), Jebat Panglima (C2), Tuah Bendahara (sandbox), Kasturi Laksamana (phishing), Lekir Peninjau (recon). Chant: *"Pahlawan fights, Panglima commands, Bendahara tests, Laksamana delivers, Peninjau sees."*
+
 **Kill chain:** `Lekir (recon) → Badang (build) → Tuah (test) → Kasturi (deliver) → Badang (execute) → Jebat (control)`.
 
 ---

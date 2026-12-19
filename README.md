@@ -13,13 +13,17 @@ Five warriors from the *Hikayat Hang Tuah* — a complete red team toolkit cover
 
 ## The 5 Warriors
 
-| # | Warrior | Named After | Role | Repo |
-|---|---------|-------------|------|------|
-| 1 | **Badang** | Hang Badang — the strongman | Implant builder + target-side agent | [badang](https://github.com/aimansam/badang) |
-| 2 | **Jebat** | Hang Jebat — the commander | C2 server — listeners, task queue, operator UI | [jebat](https://github.com/aimansam/jebat) |
-| 3 | **Tuah** | Hang Tuah — the greatest warrior | Binary testing sandbox — Docker + Wine + 3 AV engines | [tuah](https://github.com/aimansam/tuah) |
-| 4 | **Kasturi** | Hang Kasturi — musk, the lure | Phishing toolkit — campaigns, payloads, tracking | [kasturi](https://github.com/aimansam/kasturi) |
-| 5 | **Lekir** | Hang Lekir — the scout | Recon/OSINT — subdomain enum, email harvest, fingerprint | [lekir](https://github.com/aimansam/lekir) |
+Each warrior holds a **jawatan** (court office) that names the job. Two words: warrior + office = identity and function in one.
+
+| # | Warrior + Jawatan | Role | Repo |
+|---|-------------------|------|------|
+| 1 | **Badang Pahlawan** — *the Warrior* | Implant builder + target-side agent | [badang](https://github.com/aimansam/badang) |
+| 2 | **Jebat Panglima** — *the Commander* | C2 server — listeners, task queue, operator UI | [jebat](https://github.com/aimansam/jebat) |
+| 3 | **Tuah Bendahara** — *the Keeper* | Binary testing sandbox — Docker + Wine + 3 AV engines | [tuah](https://github.com/aimansam/tuah) |
+| 4 | **Kasturi Laksamana** — *the Admiral* | Phishing toolkit — campaigns, payloads, tracking | [kasturi](https://github.com/aimansam/kasturi) |
+| 5 | **Lekir Peninjau** — *the Scout* | Recon/OSINT — subdomain enum, email harvest, fingerprint | [lekir](https://github.com/aimansam/lekir) |
+
+The chant: **"Pahlawan fights, Panglima commands, Bendahara tests, Laksamana delivers, Peninjau sees."**
 
 ## Kill Chain
 
