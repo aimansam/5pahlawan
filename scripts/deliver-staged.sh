@@ -7,14 +7,14 @@ set -euo pipefail
 #
 #   build implant → stage-encrypt → bake stager → host stage-2 → start Jebat → emit wrapper
 #
-# Optional `--kasturi` uploads the baked stager to Kasturi and generates a
+# Optional `--kasturi-laksamana` uploads the baked stager to Kasturi and generates a
 # delivery wrapper pointing at its download URL (requires Kasturi running).
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 BASE_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
-BADANG_DIR="$BASE_DIR/badang"
-JEBAT_DIR="$BASE_DIR/jebat"
+BADANG_DIR="$BASE_DIR/badang-pahlawan"
+JEBAT_DIR="$BASE_DIR/jebat-panglima"
 
 # ── Config (override via env) ─────────────────────────────────────────────
 STAGE_KEY="${STAGE_KEY:-Testing123!}"                       # XOR stage key (raw string)
@@ -135,7 +135,7 @@ TOML
         fail "Jebat failed to start"
     fi
 else
-    fail "Jebat binary not found — build it first (cd jebat && cargo build --release)"
+    fail "Jebat binary not found — build it first (cd jebat-panglima && cargo build --release)"
 fi
 
 step "STEP 6: Emit delivery wrapper"

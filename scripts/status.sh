@@ -41,11 +41,11 @@ check_binary() {
 
 echo "REPOS"
 echo "-----"
-check_repo "Badang"   "badang"
-check_repo "Jebat"    "jebat"
-check_repo "Tuah"     "tuah"
-check_repo "Kasturi"  "kasturi"
-check_repo "Lekir"    "lekir" || echo "    (planned — not started yet)"
+check_repo "Badang"   "badang-pahlawan"
+check_repo "Jebat"    "jebat-panglima"
+check_repo "Tuah"     "tuah-bendahara"
+check_repo "Kasturi"  "kasturi-laksamana"
+check_repo "Lekir"    "lekir-peninjau" || echo "    (planned — not started yet)"
 echo ""
 
 # ── Binaries ─────────────────────────────────────
@@ -53,15 +53,15 @@ echo ""
 echo "BINARIES"
 echo "--------"
 
-BADANG_EXE="$BASE_DIR/badang/target/x86_64-pc-windows-gnu/release/badang-cli.exe"
-[ ! -f "$BADANG_EXE" ] && BADANG_EXE="$BASE_DIR/badang/target/x86_64-pc-windows-gnu/release/badang.exe"
+BADANG_EXE="$BASE_DIR/badang-pahlawan/target/x86_64-pc-windows-gnu/release/badang-cli.exe"
+[ ! -f "$BADANG_EXE" ] && BADANG_EXE="$BASE_DIR/badang-pahlawan/target/x86_64-pc-windows-gnu/release/badang.exe"
 check_binary "Badang (Windows)" "$BADANG_EXE"
 
-check_binary "Jebat"            "$BASE_DIR/jebat/target/release/jebat"
-check_binary "Tuah"             "$BASE_DIR/tuah/target/release/tuah"
+check_binary "Jebat"            "$BASE_DIR/jebat-panglima/target/release/jebat"
+check_binary "Tuah"             "$BASE_DIR/tuah-bendahara/target/release/tuah"
 
-KASTURI_BIN="$BASE_DIR/kasturi/target/release/kasturi"
-[ ! -f "$KASTURI_BIN" ] && KASTURI_BIN="$BASE_DIR/kasturi/server/target/release/kasturi"
+KASTURI_BIN="$BASE_DIR/kasturi-laksamana/target/release/kasturi"
+[ ! -f "$KASTURI_BIN" ] && KASTURI_BIN="$BASE_DIR/kasturi-laksamana/server/target/release/kasturi"
 check_binary "Kasturi"          "$KASTURI_BIN"
 echo ""
 
@@ -78,7 +78,7 @@ if command -v docker &>/dev/null; then
         SIZE_MB=$((SIZE / 1024 / 1024))
         echo "[+] Tuah sandbox image — ${SIZE_MB}MB"
     else
-        echo "[-] Tuah sandbox image — not built (run: cd ../tuah && ./target/release/tuah build)"
+        echo "[-] Tuah sandbox image — not built (run: cd ../tuah-bendahara && ./target/release/tuah build)"
     fi
 else
     echo "[-] Docker — not installed"

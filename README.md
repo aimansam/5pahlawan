@@ -17,11 +17,11 @@ Each warrior holds a **jawatan** (court office) that names the job. Two words: w
 
 | # | Warrior + Jawatan | Role | Repo |
 |---|-------------------|------|------|
-| 1 | **Badang Pahlawan** — *the Warrior* | Implant builder + target-side agent | [badang](https://github.com/aimansam/badang) |
-| 2 | **Jebat Panglima** — *the Commander* | C2 server — listeners, task queue, operator UI | [jebat](https://github.com/aimansam/jebat) |
-| 3 | **Tuah Bendahara** — *the Keeper* | Binary testing sandbox — Docker + Wine + 3 AV engines | [tuah](https://github.com/aimansam/tuah) |
-| 4 | **Kasturi Laksamana** — *the Admiral* | Phishing toolkit — campaigns, payloads, tracking | [kasturi](https://github.com/aimansam/kasturi) |
-| 5 | **Lekir Peninjau** — *the Scout* | Recon/OSINT — subdomain enum, email harvest, fingerprint | [lekir](https://github.com/aimansam/lekir) |
+| 1 | **Badang Pahlawan** — *the Warrior* | Implant builder + target-side agent | [badang](https://github.com/aimansam/badang-pahlawan) |
+| 2 | **Jebat Panglima** — *the Commander* | C2 server — listeners, task queue, operator UI | [jebat](https://github.com/aimansam/jebat-panglima) |
+| 3 | **Tuah Bendahara** — *the Keeper* | Binary testing sandbox — Docker + Wine + 3 AV engines | [tuah](https://github.com/aimansam/tuah-bendahara) |
+| 4 | **Kasturi Laksamana** — *the Admiral* | Phishing toolkit — campaigns, payloads, tracking | [kasturi](https://github.com/aimansam/kasturi-laksamana) |
+| 5 | **Lekir Peninjau** — *the Scout* | Recon/OSINT — subdomain enum, email harvest, fingerprint | [lekir](https://github.com/aimansam/lekir-peninjau) |
 
 The chant: **"Pahlawan fights, Panglima commands, Bendahara tests, Laksamana delivers, Peninjau sees."**
 
@@ -67,11 +67,11 @@ maldev/
 ├── 5pahlawan/      ← you are here
 │   ├── docs/           Kill chain doc, architecture, setup guide
 │   └── scripts/        Build, test, and orchestration scripts
-├── badang/         ← implant builder + agent
-├── jebat/          ← C2 server
-├── tuah/           ← testing sandbox
-├── kasturi/        ← phishing toolkit
-└── lekir/          ← recon/OSINT (planned)
+├── badang-pahlawan/         ← implant builder + agent
+├── jebat-panglima/          ← C2 server
+├── tuah-bendahara/           ← testing sandbox
+├── kasturi-laksamana/        ← phishing toolkit
+└── lekir-peninjau/          ← recon/OSINT (planned)
 ```
 
 ## Documentation
@@ -81,7 +81,7 @@ maldev/
 | [Kill Chain](docs/killchain.md) | Full delivery-to-compromise chain — all 5 warriors step by step |
 | [Architecture](docs/architecture.md) | How the warriors connect, what runs where, wire protocols |
 | [Setup](docs/setup.md) | Prerequisites, installation, building from source |
-| [Roadmap](https://github.com/aimansam/badang/blob/main/docs/roadmap.md) | Detailed per-project phases, tech stack, build order |
+| [Roadmap](https://github.com/aimansam/badang-pahlawan/blob/main/docs/roadmap.md) | Detailed per-project phases, tech stack, build order |
 
 ## Scripts
 

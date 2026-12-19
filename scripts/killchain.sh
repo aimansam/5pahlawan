@@ -26,14 +26,14 @@ skip() { echo "[-] $1 (skipped)"; SKIP=$((SKIP + 1)); }
 
 step "PHASE 1: Prerequisites"
 
-TUAH_BIN="$BASE_DIR/tuah/target/release/tuah"
-JEBAT_BIN="$BASE_DIR/jebat/target/release/jebat"
-BADANG_DIR="$BASE_DIR/badang"
+TUAH_BIN="$BASE_DIR/tuah-bendahara/target/release/tuah"
+JEBAT_BIN="$BASE_DIR/jebat-panglima/target/release/jebat"
+BADANG_DIR="$BASE_DIR/badang-pahlawan"
 
 if [ -f "$TUAH_BIN" ]; then
     pass "Tuah binary found"
 else
-    fail "Tuah binary not found — run: cd ../tuah && cargo build --release"
+    fail "Tuah binary not found — run: cd ../tuah-bendahara && cargo build --release"
     echo "    Cannot continue without Tuah."
     exit 1
 fi
@@ -49,7 +49,7 @@ fi
 if docker image inspect tuah-sandbox:latest >/dev/null 2>&1; then
     pass "Tuah sandbox image found"
 else
-    fail "Tuah sandbox image not found — run: cd ../tuah && ./target/release/tuah build"
+    fail "Tuah sandbox image not found — run: cd ../tuah-bendahara && ./target/release/tuah build"
     echo "    Cannot continue without sandbox image."
     exit 1
 fi
@@ -188,8 +188,8 @@ bind = "0.0.0.0"
 port = 4443
 beacon_path = "/beacon"
 result_path = "/result"
-tls_cert = "$BASE_DIR/jebat/config/cert.pem"
-tls_key = "$BASE_DIR/jebat/config/key.pem"
+tls_cert = "$BASE_DIR/jebat-panglima/config/cert.pem"
+tls_key = "$BASE_DIR/jebat-panglima/config/key.pem"
 rc4_key = "$RC4_KEY"
 
 [[listeners]]
@@ -225,7 +225,7 @@ TOML
 [sandbox]
 image = "tuah-sandbox:latest"
 network = "host"
-rules_dir = "$BASE_DIR/tuah/rules"
+rules_dir = "$BASE_DIR/tuah-bendahara/rules"
 
 [jebat]
 server = "http://127.0.0.1:9090"

@@ -11,11 +11,11 @@ Five Rust projects in sibling directories under a shared workspace root:
 ```
 maldev/
 ├── 5pahlawan/     Hub repo — docs, scripts, no code
-├── badang/        Implant + builder (target: x86_64-pc-windows-gnu)
-├── jebat/         C2 server (workspace: server + cli crates)
-├── tuah/          AV sandbox + chain tester (Docker + Wine)
-├── kasturi/       Phishing toolkit (workspace: server crate)
-└── lekir/         Recon (planned — not yet created)
+├── badang-pahlawan/        Implant + builder (target: x86_64-pc-windows-gnu)
+├── jebat-panglima/         C2 server (workspace: server + cli crates)
+├── tuah-bendahara/          AV sandbox + chain tester (Docker + Wine)
+├── kasturi-laksamana/       Phishing toolkit (workspace: server crate)
+└── lekir-peninjau/         Recon (planned — not yet created)
 ```
 
 Each warrior has its own git repo, its own `Cargo.toml`, and its own README. The 5pahlawan repo is documentation only — no Rust code.
@@ -26,24 +26,24 @@ Each warrior has its own git repo, its own `Cargo.toml`, and its own README. The
 
 ```bash
 # Badang — always cross-compile for Windows
-cd badang
+cd badang-pahlawan
 cargo build --release --target x86_64-pc-windows-gnu
 # Binary: target/x86_64-pc-windows-gnu/release/badang-cli.exe (~623 KB)
 
 # Jebat
-cd jebat
+cd jebat-panglima
 cargo build --release
 cd web && npm ci && npm run build
 
 # Kasturi
-cd kasturi
+cd kasturi-laksamana
 cargo build --release
 cd web && npm ci && npm run build
 
 # Tuah
-cd tuah
+cd tuah-bendahara
 cargo build --release
-# Sandbox image: tuah build
+# Sandbox image: tuah-bendahara build
 ```
 
 Badang has a `gui` feature flag — only add `--features gui` when explicitly asked. The default CLI binary is `badang-cli`.
@@ -84,7 +84,7 @@ Badang is the implant — different rules apply because the binary runs on defen
 
 - Don't add crate dependencies that pull in Windows API linking (e.g. `windows-sys`, `winapi` with link features). All Win32 access goes through `resolve.rs`.
 - Don't add `println!` or `eprintln!` in library code — use `LogSink`. Only `src/bin/cli.rs` and `src/bin/gui.rs` may print directly.
-- Don't change the wire protocol without updating Jebat's matching code in `jebat/server/src/protocol/`.
+- Don't change the wire protocol without updating Jebat's matching code in `jebat-panglima/server/src/protocol/`.
 
 ### Execution Model
 
@@ -101,7 +101,7 @@ The `implant` command is the target-side auto-beacon — it runs loader checks t
 
 ## Jebat-Specific Rules
 
-- **Wire protocol parity** — `jebat/server/src/protocol/` must match `badang/src/comms/protocol.rs` byte-for-byte. If you change message framing in one, change both.
+- **Wire protocol parity** — `jebat-panglima/server/src/protocol/` must match `badang-pahlawan/src/comms/protocol.rs` byte-for-byte. If you change message framing in one, change both.
 - **Listener plugins** — each protocol (HTTPS, DNS, SMB) is a separate module in `server/src/listeners/`. They all share the same protocol layer.
 - **Task types** — defined in both `protocol/tasks.rs` (Jebat) and `comms/protocol.rs` (Badang). Keep the enum values and serialization in sync.
 - **Web UI** — React app in `web/`. Build with `npm run build`, output goes to `web/dist/`, served by axum via `tower-http::services::ServeDir`.
@@ -111,7 +111,7 @@ The `implant` command is the target-side auto-beacon — it runs loader checks t
 ## Tuah-Specific Rules
 
 - **Sandbox image** — Docker image built from `sandbox/Dockerfile`. Multi-stage: builds loadlibrary, downloads Defender definitions, installs Wine + ClamAV + YARA.
-- **Chain test** — `tuah chain` starts Jebat + Kasturi, runs Badang in Wine inside Docker, verifies beacon checkin via Jebat API. Expects both servers to already be running.
+- **Chain test** — `tuah-bendahara chain` starts Jebat + Kasturi, runs Badang in Wine inside Docker, verifies beacon checkin via Jebat API. Expects both servers to already be running.
 - **AV scan results** — ClamAV and YARA detections are real failures. Defender via loadlibrary under Wine may produce false results — treat "AV Scan" as informational, not blocking.
 - **Wine quirks** — set `WINEDLLOVERRIDES=api-ms-win-core-synch-l1-2-0=b` for compatibility. Wine 8.0 is the target version.
 
@@ -142,32 +142,32 @@ The `implant` command is the target-side auto-beacon — it runs loader checks t
 
 ```bash
 # Badang — compiles for both native and Windows target
-cd badang
+cd badang-pahlawan
 cargo check
 cargo check --target x86_64-pc-windows-gnu
 cargo test
 
 # Jebat
-cd jebat && cargo check && cargo test
+cd jebat-panglima && cargo check && cargo test
 
 # Kasturi
-cd kasturi && cargo check && cargo test
+cd kasturi-laksamana && cargo check && cargo test
 
 # Tuah
-cd tuah && cargo check && cargo test
+cd tuah-bendahara && cargo check && cargo test
 ```
 
 ### Chain Test
 
 ```bash
 # 1. Start Jebat
-cd jebat && ./target/release/jebat serve -c config/jebat.toml &
+cd jebat-panglima && ./target/release/jebat serve -c config/jebat.toml &
 
 # 2. Start Kasturi
-cd kasturi && ./target/release/kasturi serve &
+cd kasturi-laksamana && ./target/release/kasturi serve &
 
 # 3. Run chain
-cd tuah && ./target/release/tuah chain ../badang/target/x86_64-pc-windows-gnu/release/badang-cli.exe
+cd tuah-bendahara && ./target/release/tuah chain ../badang-pahlawan/target/x86_64-pc-windows-gnu/release/badang-cli.exe
 ```
 
 Expected: CHAIN PASS. The "AV Scan" and "Shell Task" steps may fail under Wine — that's expected and doesn't block the pass.
@@ -175,7 +175,7 @@ Expected: CHAIN PASS. The "AV Scan" and "Shell Task" steps may fail under Wine �
 ### AV Scan
 
 ```bash
-cd tuah && ./target/release/tuah scan ../badang/target/x86_64-pc-windows-gnu/release/badang-cli.exe
+cd tuah-bendahara && ./target/release/tuah scan ../badang-pahlawan/target/x86_64-pc-windows-gnu/release/badang-cli.exe
 ```
 
 Target: 0 detections across ClamAV, YARA, and Defender.
@@ -189,7 +189,7 @@ Target: 0 detections across ClamAV, YARA, and Defender.
 | axum route params with `{id}` | Use `:id` — we're on axum 0.7.x, not 0.8+ |
 | Badang won't compile on Linux | Check `cfg(windows)` gates — all Win32 calls need a `cfg(not(windows))` stub |
 | Jebat port conflict | Default ports: 9090 (API), 443 (listener). Check `docker ps` for conflicts |
-| Wire protocol mismatch | Binary LE framing. If Badang sends 4-byte length prefix, Jebat must read exactly 4 bytes. Test with `tuah chain` |
+| Wire protocol mismatch | Binary LE framing. If Badang sends 4-byte length prefix, Jebat must read exactly 4 bytes. Test with `tuah-bendahara chain` |
 | Defender flags source code | Add Defender exclusion for the workspace directory during development |
 | `comms_insecure` vs `ignore_cert_errors` | CLI flag is `--comms-insecure`, struct field is `ignore_cert_errors` in CommsConfig |
 | DNS channel needs `--domain` | The `--host` is the resolver IP, `--domain` is the C2 domain for subdomain encoding |
@@ -201,24 +201,24 @@ Target: 0 detections across ClamAV, YARA, and Defender.
 
 | What | Where |
 |------|-------|
-| Badang CLI entry | `badang/src/bin/cli.rs` |
-| Badang arg parsing | `badang/src/cli.rs` |
-| Wire protocol (Badang) | `badang/src/comms/protocol.rs` |
-| Wire protocol (Jebat) | `jebat/server/src/protocol/` |
-| Beacon loop | `badang/src/comms/mod.rs` |
-| HTTPS channel | `badang/src/comms/https.rs` |
-| DNS channel | `badang/src/comms/dns.rs` |
-| SMB channel | `badang/src/comms/smb.rs` |
-| XOR string macros | `badang/src/obf.rs` |
-| Dynamic API resolution | `badang/src/resolve.rs` |
-| Jebat API routes | `jebat/server/src/api/` |
-| Jebat listeners | `jebat/server/src/listeners/` |
-| Kasturi payloads | `kasturi/server/src/payloads/` |
-| Kasturi tracking | `kasturi/server/src/tracking/` |
-| Tuah chain test | `tuah/src/main.rs` (chain command) |
-| Tuah sandbox | `tuah/sandbox/Dockerfile` |
+| Badang CLI entry | `badang-pahlawan/src/bin/cli.rs` |
+| Badang arg parsing | `badang-pahlawan/src/cli.rs` |
+| Wire protocol (Badang) | `badang-pahlawan/src/comms/protocol.rs` |
+| Wire protocol (Jebat) | `jebat-panglima/server/src/protocol/` |
+| Beacon loop | `badang-pahlawan/src/comms/mod.rs` |
+| HTTPS channel | `badang-pahlawan/src/comms/https.rs` |
+| DNS channel | `badang-pahlawan/src/comms/dns.rs` |
+| SMB channel | `badang-pahlawan/src/comms/smb.rs` |
+| XOR string macros | `badang-pahlawan/src/obf.rs` |
+| Dynamic API resolution | `badang-pahlawan/src/resolve.rs` |
+| Jebat API routes | `jebat-panglima/server/src/api/` |
+| Jebat listeners | `jebat-panglima/server/src/listeners/` |
+| Kasturi payloads | `kasturi-laksamana/server/src/payloads/` |
+| Kasturi tracking | `kasturi-laksamana/server/src/tracking/` |
+| Tuah chain test | `tuah-bendahara/src/main.rs` (chain command) |
+| Tuah sandbox | `tuah-bendahara/sandbox/Dockerfile` |
 | All docs | `5pahlawan/docs/` |
-| Roadmap | `badang/docs/roadmap.md` |
+| Roadmap | `badang-pahlawan/docs/roadmap.md` |
 
 ---
 

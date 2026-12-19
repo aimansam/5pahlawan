@@ -24,11 +24,11 @@ clone_if_missing() {
     fi
 }
 
-clone_if_missing "badang"
-clone_if_missing "jebat"
-clone_if_missing "tuah"
-clone_if_missing "kasturi"
-# clone_if_missing "lekir"  # uncomment when available
+clone_if_missing "badang-pahlawan"
+clone_if_missing "jebat-panglima"
+clone_if_missing "tuah-bendahara"
+clone_if_missing "kasturi-laksamana"
+# clone_if_missing "lekir-peninjau"  # uncomment when available
 
 echo ""
 echo "[+] All warrior repos ready in: $BASE_DIR"

@@ -84,7 +84,7 @@ Target side (badang.exe):
 ### Jebat (C2)
 
 ```
-jebat/
+jebat-panglima/
 ├── server/          Rust backend (axum)
 │   ├── listeners/     HTTPS + DNS + SMB protocol handlers
 │   ├── protocol/      Badang wire protocol (binary LE, RC4)
@@ -112,7 +112,7 @@ All messages RC4-encrypted with a shared key.
 ### Tuah (Sandbox)
 
 ```
-tuah/
+tuah-bendahara/
 ├── src/
 │   ├── inspect.rs     Classify binaries: PE/DLL/shellcode/scripts/delivery
 │   ├── sandbox.rs     Docker lifecycle: scan, scan-dir, run, run-dll, check
@@ -140,7 +140,7 @@ Stage 2 (runtime):
 ### Kasturi (Phishing)
 
 ```
-kasturi/
+kasturi-laksamana/
 ├── server/          Rust backend (axum)
 │   ├── campaigns/     Campaign engine (create, schedule, drip, execute)
 │   ├── templates/     Tera email rendering + preset library
@@ -171,7 +171,7 @@ Email sent → pixel token embedded
 ### Lekir (Recon) — Planned
 
 ```
-lekir/
+lekir-peninjau/
 ├── core/
 │   ├── domains/       Subdomain enum, DNS, WHOIS, cert transparency
 │   ├── people/        Email harvest, social profiles, breach lookup
